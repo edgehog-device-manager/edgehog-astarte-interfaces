@@ -20,23 +20,23 @@
     },
     {
       "allow_unset": true,
-      "endpoint": "/%{network_id}/status/ipam/subnets",
+      "endpoint": "/%{network_id}/statusIpam/subnets/key",
       "type": "stringarray",
       "description": "List of subnets defined in the network's IPAM configuration, as reported by Docker."
     },
     {
       "allow_unset": true,
-      "endpoint": "/%{network_id}/status/ipam/subnets/ipsInUse",
+      "endpoint": "/%{network_id}/statusIpam/subnets/ipsInUse",
       "type": "longintegerarray",
       "description": "Number of IP addresses currently in use or reserved within each subnet.",
-      "doc": "Each value corresponds to the subnet at the same index in status/ipam/subnets. The values are derived from Docker's network inspection data."
+      "doc": "Each value corresponds to the subnet at the same index in statusIpam/subnets. The values are derived from Docker's network inspection data."
     },
     {
       "allow_unset": true,
-      "endpoint": "/%{network_id}/status/ipam/subnets/dynamicIpsAvailable",
+      "endpoint": "/%{network_id}/statusIpam/subnets/dynamicIpsAvailable",
       "type": "longintegerarray",
       "description": "Number of IP addresses available for dynamic allocation within each subnet's IP range.",
-      "doc": "Each value corresponds to the subnet at the same index in status/ipam/subnets. The values are derived from Docker's network inspection data."
+      "doc": "Each value corresponds to the subnet at the same index in statusIpam/subnets. The values are derived from Docker's network inspection data."
     },
     {
       "allow_unset": true,
