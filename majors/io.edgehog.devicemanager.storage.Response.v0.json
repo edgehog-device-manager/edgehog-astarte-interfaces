@@ -12,6 +12,7 @@
       "endpoint": "/request/id",
       "type": "string",
       "reliability": "guaranteed",
+      "retention": "stored",
       "database_retention_policy": "use_ttl",
       "database_retention_ttl": 3600,
       "description": "Operation ID associated with the response"
@@ -20,6 +21,7 @@
       "endpoint": "/request/type",
       "type": "string",
       "reliability": "guaranteed",
+      "retention": "stored",
       "database_retention_policy": "use_ttl",
       "database_retention_ttl": 3600,
       "description": "Type of storage response",
@@ -29,6 +31,7 @@
       "endpoint": "/request/code",
       "type": "longinteger",
       "reliability": "guaranteed",
+      "retention": "stored",
       "database_retention_policy": "use_ttl",
       "database_retention_ttl": 3600,
       "description": "Success or error code for the transfer",
@@ -38,6 +41,7 @@
       "endpoint": "/request/messages",
       "type": "stringarray",
       "reliability": "guaranteed",
+      "retention": "stored",
       "database_retention_policy": "use_ttl",
       "database_retention_ttl": 3600,
       "description": "Optional messages for the response"
