@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `io.edgehog.devicemanager.apps.ImageEvent` interface
 - Added `io.edgehog.devicemanager.apps.NetworkEvent` interface
 - Added `io.edgehog.devicemanager.apps.VolumeEvent` interface
+- Added `io.edgehog.devicemanager.apps.resources.ContainerResources` interface
+- Added `io.edgehog.devicemanager.apps.resources.UpdateContainerResources` interface
+- Added `io.edgehog.devicemanager.apps.resources.UpdateResponse` interface
 - Added `io.edgehog.devicemanager.storage.MoveFile` interface
 - Added `io.edgehog.devicemanager.apps.AvailableImagePolicies` interface
 - Added `io.edgehog.devicemanager.apps.AvailablePublicKeys` interface
