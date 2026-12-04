@@ -29,6 +29,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add more information to AvailableImages
 - Add more information to AvailableNetworks
 
+## [0.12.2] - 2026-12-04
+
+### Others 
+
+- Forward port release v0.11.1
+
+## [0.11.1] - 2026-12-03
+
+### Changed
+
+- Add `retention` field to `io.edgehog.devicemanager.fileTransfer.Response` interface
+- Add `retention` field to `io.edgehog.devicemanager.OTAEvent` interface
+- Add `retention` field to `io.edgehog.devicemanager.storage.Response` interface
+
 ## [0.12.1] - 2026-10-29
 ### Fix
 - added missing `io.edgehog.devicemanager.apps.CreateDeviceRequest.v0` interface
