@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - Added `io.edgehog.devicemanager.apps.AvailableNetworkOptions` interface
+- Added `io.edgehog.devicemanager.apps.AvailableSecretRefs` interface
+- Added `io.edgehog.devicemanager.apps.AvailableSecrets` interface
 - Added `io.edgehog.devicemanager.apps.ContainerEvent` interface
 - Added `io.edgehog.devicemanager.apps.CreateNetworkOptionsRequest` interface
+- Added `io.edgehog.devicemanager.apps.CreateSecretRefRequest` interface
+- Added `io.edgehog.devicemanager.apps.CreateSecretRequest` interface
 - Added `io.edgehog.devicemanager.apps.EnvFileEvent` interface
 - Added `io.edgehog.devicemanager.apps.FileBindEvent` interface
 - Added `io.edgehog.devicemanager.apps.ImageEvent` interface
