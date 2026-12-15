@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add more information to AvailableNetworks
 - Add `usagePercentage` endpoint to `io.edgehog.devicemanager.apps.stats.ContainerCpu` and `io.edgehog.devicemanager.apps.stats.ContainerMemory`
 - Add IPAM configuration to `io.edgehog.devicemanager.apps.CreateNetworkRequest`
+- Add all resource IDs to CreateDeploymentRequest
 
 ## [0.12.2] - 2026-12-04
 
