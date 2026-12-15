@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add more information to AvailableContainers
 - Add more information to AvailableImages
 - Add more information to AvailableNetworks
+- Add resource IDs to CreateDeploymentRequest
 
 ## [0.12.2] - 2026-12-04
 
