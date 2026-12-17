@@ -1,7 +1,7 @@
 {
   "interface_name": "io.edgehog.devicemanager.apps.CreateDeploymentRequest",
   "version_major": 0,
-  "version_minor": 1,
+  "version_minor": 2,
   "type": "datastream",
   "ownership": "server",
   "aggregation": "object",
@@ -23,6 +23,96 @@
       "reliability": "guaranteed",
       "description": "Deployment containers",
       "doc": "Containers used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/images",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment images",
+      "doc": "IDs of the images used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/networks",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment networks",
+      "doc": "IDs of the networks used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/networkOptions",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment network options",
+      "doc": "IDs of the network options used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/volumes",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment volumes",
+      "doc": "IDs of the volumes used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/deviceMappings",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment device mappings",
+      "doc": "IDs of the device mappings used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/deviceRequests",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment device requests",
+      "doc": "IDs of the device requests used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/fileBinds",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment file binds",
+      "doc": "IDs of the file binds used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/envFiles",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment env files",
+      "doc": "IDs of the environment files used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/secrets",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment secrets",
+      "doc": "IDs of the secrets used by the deployment."
+    },
+    {
+      "endpoint": "/deployment/secretRefs",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Deployment secret references",
+      "doc": "IDs of the secret references used by the deployment."
     }
   ]
 }
