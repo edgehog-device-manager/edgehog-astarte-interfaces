@@ -16,7 +16,7 @@
       "endpoint": "/%{network_id}/status",
       "type": "string",
       "description": "Network status",
-      "doc": "Status of the network with ID `network_id` on the device. Possible values: [Receive, Missing, Present, Error]"
+      "doc": "Status of the network with ID `network_id` on the device. Possible values: [Received, Missing, Present, Error]"
     },
     {
       "allow_unset": true,
