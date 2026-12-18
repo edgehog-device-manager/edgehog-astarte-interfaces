@@ -1,11 +1,18 @@
 {
   "interface_name": "io.edgehog.devicemanager.apps.stats.ContainerMemory",
   "version_major": 0,
-  "version_minor": 1,
+  "version_minor": 2,
   "type": "datastream",
   "aggregation": "object",
   "ownership": "device",
   "mappings": [
+    {
+      "endpoint": "/%{container_id}/usagePercentage",
+      "type": "double",
+      "explicit_timestamp": true,
+      "description": "Calculated memory usage percentage.",
+      "doc": "Calculated container memory usage percentage: (used_memory / available_memory) * 100.0, where available_memory = memory_stats.limit, and used_memory = memory_stats.usage - memory_stats.stats.cache (cgroups v1) or memory_stats.usage - memory_stats.stats.inactive_file (cgroups v2)."
+    },
     {
       "endpoint": "/%{container_id}/usage",
       "type": "longinteger",

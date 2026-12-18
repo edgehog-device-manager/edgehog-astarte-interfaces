@@ -1,12 +1,19 @@
 {
   "interface_name": "io.edgehog.devicemanager.apps.stats.ContainerCpu",
   "version_major": 0,
-  "version_minor": 1,
+  "version_minor": 2,
   "type": "datastream",
   "aggregation": "object",
   "ownership": "device",
   "doc": "The precpu stats is the CPU statistic of the previous read, and is used to calculate the CPU usage percentage. It is not an exact copy of the cpu_stats field.",
   "mappings": [
+    {
+      "endpoint": "/%{container_id}/usagePercentage",
+      "type": "double",
+      "explicit_timestamp": true,
+      "description": "Calculated CPU usage percentage.",
+      "doc": "Calculated container CPU usage percentage: (cpu_delta / system_cpu_delta) * number_cpus * 100.0, where cpu_delta = cpu_stats.cpu_usage.total_usage - precpu_stats.cpu_usage.total_usage, system_cpu_delta = cpu_stats.system_cpu_usage - precpu_stats.system_cpu_usage, and number_cpus = length(cpu_stats.cpu_usage.percpu_usage) or cpu_stats.online_cpus. Note: on multi-core systems this value can exceed 100.0."
+    },
     {
       "endpoint": "/%{container_id}/cpuUsageTotalUsage",
       "type": "longinteger",
