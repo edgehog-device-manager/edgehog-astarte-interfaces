@@ -1,7 +1,7 @@
 {
   "interface_name": "io.edgehog.devicemanager.apps.CreateNetworkRequest",
   "version_major": 0,
-  "version_minor": 1,
+  "version_minor": 2,
   "type": "datastream",
   "ownership": "server",
   "aggregation": "object",
@@ -52,6 +52,15 @@
       "doc": "Enable IPv6 on the network."
     },
     {
+      "endpoint": "/network/enableIpv4",
+      "type": "boolean",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "Enable IPv4",
+      "doc": "Enable IPv4 on the network."
+    },
+    {
       "endpoint": "/network/options",
       "type": "stringarray",
       "database_retention_policy": "use_ttl",
@@ -59,6 +68,78 @@
       "reliability": "guaranteed",
       "description": "Network driver options",
       "doc": "An array of key=value options to set for the driver. The key cannot contain an `=`."
+    },
+    {
+      "endpoint": "/network/ipamDriver",
+      "type": "string",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM driver",
+      "doc": "Name of the IPAM driver to use (e.g. `default`)."
+    },
+    {
+      "endpoint": "/network/ipamConfigSubnets",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM pool subnets",
+      "doc": "List of subnets in CIDR format (e.g. `172.28.0.0/16`) for the network's IPAM pools. Entries are positionally correlated by index with `ipamConfigIpRanges`, `ipamConfigGateways`, and `ipamConfigAuxiliaryAddresses`. An empty string indicates the field is unset for that pool."
+    },
+    {
+      "endpoint": "/network/ipamConfigIpRanges",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM pool IP ranges",
+      "doc": "List of IP ranges in CIDR format for dynamic address allocation within each IPAM pool. Positionally correlated by index with `ipamConfigSubnets`. An empty string or omitted entry indicates no IP range is set for that pool."
+    },
+    {
+      "endpoint": "/network/ipamConfigGateways",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM pool gateways",
+      "doc": "List of IPv4 or IPv6 gateway addresses for each IPAM pool. Positionally correlated by index with `ipamConfigSubnets`. An empty string or omitted entry indicates no gateway is set for that pool."
+    },
+    {
+      "endpoint": "/network/ipamOptionKeys",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM driver option keys",
+      "doc": "Keys for the IPAM driver-specific options paired by index with `ipamOptionValues`."
+    },
+    {
+      "endpoint": "/network/ipamOptionValues",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "IPAM driver option values",
+      "doc": "Values for the IPAM driver-specific options paired by index with `ipamOptionKeys`."
+    },
+    {
+      "endpoint": "/network/labelsKeys",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "User defined label keys",
+      "doc": "Keys for the user specified network labels. Paired by index with labelsValues"
+    },
+    {
+      "endpoint": "/network/labelsValues",
+      "type": "stringarray",
+      "database_retention_policy": "use_ttl",
+      "database_retention_ttl": 31556952,
+      "reliability": "guaranteed",
+      "description": "User defined label values",
+      "doc": "Values for the user specified network labels. Paired by index with labelsKeys"
     }
   ]
 }
