@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add more information to AvailableImages
 - Add more information to AvailableNetworks
 - Add `usagePercentage` endpoint to `io.edgehog.devicemanager.apps.stats.ContainerCpu` and `io.edgehog.devicemanager.apps.stats.ContainerMemory`
+- Add X.509 certificate metadata and extension fields to `io.edgehog.devicemanager.apps.AvailablePublicKeys`
 
 ## [0.12.2] - 2026-12-04
 

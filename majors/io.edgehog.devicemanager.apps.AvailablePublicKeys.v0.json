@@ -1,11 +1,11 @@
 {
   "interface_name": "io.edgehog.devicemanager.apps.AvailablePublicKeys",
   "version_major": 0,
-  "version_minor": 1,
+  "version_minor": 2,
   "type": "properties",
   "ownership": "device",
   "description": "The available public keys.",
-  "doc": "Exposes the public keys validated and available on the device for container image signature verification, including status. Public keys are indexed by `certificate_thumbprint`, the lowercase hex-encoded SHA-256 hash of the public key data.",
+  "doc": "Exposes the public keys validated and available on the device for container image signature verification, including status, X.509 certificate metadata, and validity. Public keys are indexed by `certificate_thumbprint`, the lowercase hex-encoded SHA-256 hash of the public key data.",
   "mappings": [
     {
       "allow_unset": true,
@@ -13,6 +13,62 @@
       "type": "string",
       "description": "Public key status",
       "doc": "Possible values: [Present, Error, Missing]"
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/subject",
+      "type": "string",
+      "description": "X.509 certificate subject",
+      "doc": "The subject Distinguished Name (DN) of the X.509 certificate."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/issuer",
+      "type": "string",
+      "description": "X.509 certificate issuer",
+      "doc": "The issuer Distinguished Name (DN) of the X.509 certificate."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/serialNumber",
+      "type": "string",
+      "description": "X.509 certificate serial number",
+      "doc": "The serial number of the X.509 certificate as a hex-encoded string."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/notBefore",
+      "type": "datetime",
+      "description": "X.509 certificate validity start",
+      "doc": "Date and time before which the X.509 certificate is not valid (RFC 5280 notBefore)."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/notAfter",
+      "type": "datetime",
+      "description": "X.509 certificate expiry",
+      "doc": "Date and time after which the X.509 certificate is no longer valid (RFC 5280 notAfter)."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/valid",
+      "type": "boolean",
+      "description": "X.509 certificate validity flag",
+      "doc": "Indicates whether the X.509 certificate is currently valid on the device."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/extensions/ca",
+      "type": "boolean",
+      "description": "X.509 Basic Constraints CA flag",
+      "doc": "Indicates whether the certificate is a Certificate Authority (Basic Constraints cA flag). Defaults to false when the extension is absent."
+    },
+    {
+      "allow_unset": true,
+      "endpoint": "/%{certificate_thumbprint}/extensions/extendedKeyUsage",
+      "type": "stringarray",
+      "description": "X.509 Extended Key Usage purposes",
+      "doc": "List of Extended Key Usage purposes (e.g. codeSigning, serverAuth, clientAuth, emailProtection, timeStamping, ocspSigning), or dotted-decimal OID strings for non-standard usages. Unset if the extension is absent."
     }
   ]
 }
